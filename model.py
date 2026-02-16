@@ -1,25 +1,31 @@
 import pandas as pd
-import zipfile
-from sklearn.linear_model import LinearRegression
 import matplotlib.pyplot as plt
-from sklearn.preprocessing import StandardScaler
+from sklearn.tree import DecisionTreeRegressor
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import r2_score
 
-
+# Load dataset
 df = pd.read_csv("dataset.csv")
 
 # Select variables
 X = df[['NumberCarsOwned']]
 Y = df['YearlyIncome']
 
+# Split data (better practice)
+X_train, X_test, Y_train, Y_test = train_test_split(
+    X, Y, test_size=0.2, random_state=42
+)
+
+# Create Decision Tree model
+model = DecisionTreeRegressor(random_state=42)
+
 # Train model
-model = LinearRegression()
-model.fit(X, Y)
+model.fit(X_train, Y_train)
 
-scaler = StandardScaler()
-X = scaler.fit_transform(X)
+# Predict
+predictions = model.predict(X_test)
 
-print("Intercept:", model.intercept_)
-print("Slope:", model.coef_[0])
+print("R2 Score:", r2_score(Y_test, predictions))
 
 # Plot
 plt.figure()
@@ -27,5 +33,5 @@ plt.scatter(X, Y)
 plt.plot(X, model.predict(X))
 plt.xlabel("Number of Cars Owned")
 plt.ylabel("Yearly Income")
-plt.title("Linear Regression")
+plt.title("Decision Tree Regression")
 plt.show()
