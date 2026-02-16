@@ -4,10 +4,6 @@ from sklearn.linear_model import LinearRegression
 import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 
-scaler = StandardScaler()
-X = scaler.fit_transform(X)
-
-
 
 df = pd.read_csv("dataset.csv")
 
@@ -18,6 +14,9 @@ Y = df['YearlyIncome']
 # Train model
 model = LinearRegression()
 model.fit(X, Y)
+
+scaler = StandardScaler()
+X = scaler.fit_transform(X)
 
 print("Intercept:", model.intercept_)
 print("Slope:", model.coef_[0])
